@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light">
+<title>Selo Certo — Avaliações de Produtos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  html{color-scheme:light;background:#FFFFFF;}
+  section, header, footer, nav{background-color:#FFFFFF;}
+  :root{
+    --ink:#0A2540;
+    --ink-deep:#071A30;
+    --blue:#1C6FA8;
+    --blue-light:#BEE3F4;
+    --blue-pale:#EAF6FB;
+    --white:#FFFFFF;
+    --radius:16px;
+    --shadow: 0 10px 30px rgba(10,37,64,.10);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:'Inter',sans-serif;
+    color:var(--ink);
+    background:#FFFFFF !important;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.logo{font-family:'Fraunces',serif;}
+  a{color:inherit;text-decoration:none;}
+  img,svg{display:block;max-width:100%;}
+  button{font-family:inherit;cursor:pointer;background:none;border:none;color:inherit;}
+
+  /* ===== HEADER ===== */
+  .site-header{
+    position:sticky;top:0;z-index:50;
+    background:var(--white);
+    border-bottom:1px solid #E4EFF6;
+  }
+  .header-inner{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:14px 20px;max-width:1100px;margin:0 auto;
+  }
+  .icon-btn{width:40px;height:40px;display:flex;align-items:center;justify-content:center;border-radius:10px;}
+  .icon-btn:hover{background:var(--blue-pale);}
+  .logo{
+    display:flex;align-items:center;gap:8px;
+    font-size:22px;font-weight:600;color:var(--ink);
+  }
+  .logo .mark{width:30px;height:30px;flex-shrink:0;}
+  .logo .accent{color:var(--blue);}
+
+  .search-bar{
+    max-height:0;overflow:hidden;
+    transition:max-height .25s ease, padding .25s ease;
+    background:var(--blue-pale);
+  }
+  .search-bar.open{max-height:70px;padding:12px 20px;}
+  .search-bar input{
+    width:100%;max-width:1060px;margin:0 auto;display:block;
+    padding:11px 16px;border-radius:999px;border:1px solid var(--blue-light);
+    background:var(--white);font-size:15px;color:var(--ink);outline:none;
+  }
+  .search-bar input:focus{border-color:var(--blue);}
+
+  /* ===== MOBILE NAV DRAWER ===== */
+  .nav-overlay{
+    position:fixed;inset:0;background:rgba(7,26,48,.45);
+    opacity:0;pointer-events:none;transition:opacity .25s ease;z-index:60;
+  }
+  .nav-overlay.open{opacity:1;pointer-events:auto;}
+  .mobile-nav{
+    position:fixed;top:0;left:0;bottom:0;width:78%;max-width:300px;
+    background:var(--ink);color:var(--white);
+    transform:translateX(-100%);transition:transform .3s ease;
+    z-index:70;padding:24px 22px;display:flex;flex-direction:column;gap:4px;
+  }
+  .mobile-nav.open{transform:translateX(0);}
+  .mobile-nav .close-btn{align-self:flex-end;color:var(--white);margin-bottom:18px;}
+  .mobile-nav a{
+    padding:13px 4px;font-size:18px;font-weight:700;
+    border-bottom:1px solid rgba(255,255,255,.14);color:#D9F1FC;
+    letter-spacing:.2px;
+  }
+  .mobile-nav a:hover{color:#FFFFFF;}
+  .mobile-nav .drawer-note{margin-top:auto;font-size:12.5px;color:#C9E4F2;line-height:1.5;font-family:'Inter';}
+
+  /* ===== HERO ===== */
+  .hero{
+    background:linear-gradient(180deg,var(--ink) 0%, var(--ink-deep) 100%);
+    color:var(--white);padding:52px 20px 46px;text-align:center;
+  }
+  .hero-inner{max-width:640px;margin:0 auto;}
+  .eyebrow{
+    text-transform:uppercase;letter-spacing:2.5px;font-size:12px;font-weight:700;
+    color:var(--blue-light);margin:0 0 14px;
+  }
+  .hero h1{font-size:34px;line-height:1.15;margin:0 0 16px;font-weight:600;}
+  .hero-sub{font-size:15.5px;line-height:1.6;color:#CFE6F2;margin:0 auto;max-width:480px;}
+
+  /* ===== CATEGORY PILLS ===== */
+  .categories{
+    max-width:1100px;margin:0 auto;padding:28px 12px 6px;
+    display:flex;gap:22px;overflow-x:auto;scrollbar-width:none;
+    background:#FFFFFF;
+  }
+  .categories::-webkit-scrollbar{display:none;}
+  .cat-pill{
+    display:flex;flex-direction:column;align-items:center;gap:8px;
+    flex:0 0 auto;padding:0 6px;
+  }
+  .cat-pill .circle{
+    width:64px;height:64px;border-radius:50%;
+    background:var(--blue-pale);border:2px solid transparent;
+    display:flex;align-items:center;justify-content:center;
+    transition:all .18s ease;
+  }
+  .cat-pill svg{width:26px;height:26px;stroke:var(--ink);}
+  .cat-pill span{font-size:12.5px;font-weight:600;color:var(--ink);white-space:nowrap;}
+  .cat-pill.active .circle{background:var(--ink);border-color:var(--ink);}
+  .cat-pill.active svg{stroke:var(--white);}
+  .cat-pill.active span{color:var(--blue);}
+
+  /* ===== LISTING ===== */
+  .listing{max-width:1100px;margin:0 auto;padding:38px 20px 10px;background:#FFFFFF;}
+  .crumb{font-size:13px;color:#5C7A93;margin:0 0 10px;font-weight:600;}
+  .crumb span{margin:0 4px;}
+  .listing h2{font-size:28px;margin:0 0 12px;font-weight:600;}
+  .lede{font-size:15.5px;line-height:1.65;color:#33506B;max-width:640px;margin:0 0 6px;}
+  .count{font-size:13.5px;font-weight:700;color:var(--blue);margin:0 0 26px;}
+
+  .grid{
+    display:grid;grid-template-columns:1fr;gap:22px;
+  }
+  @media(min-width:640px){ .grid{grid-template-columns:1fr 1fr;} }
+  @media(min-width:960px){ .grid{grid-template-columns:1fr 1fr 1fr;} }
+
+  .card{
+    background:var(--white);border-radius:var(--radius);overflow:hidden;
+    box-shadow:var(--shadow);border:1px solid #EAF2F8;
+    display:flex;flex-direction:column;transition:transform .18s ease, box-shadow .18s ease;
+  }
+  .card:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(10,37,64,.16);}
+  .thumb{
+    position:relative;aspect-ratio:16/11;background:var(--blue-pale);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .thumb svg.icon{width:46%;height:46%;stroke:var(--ink);}
+  .thumb img.product-photo{width:100%;height:100%;object-fit:cover;display:block;}
+  .seal{position:absolute;bottom:-18px;right:14px;width:64px;height:64px;filter:drop-shadow(0 4px 8px rgba(10,37,64,.25));}
+  .card-body{padding:26px 18px 20px;}
+  .meta{font-size:12.5px;color:#5C7A93;font-weight:600;margin:0 0 8px;}
+  .tag{color:var(--blue);text-transform:uppercase;letter-spacing:.5px;font-size:11.5px;}
+  .dot{margin:0 5px;}
+  .card h3{font-size:18px;line-height:1.3;margin:0 0 8px;font-weight:600;}
+  .excerpt{font-size:14px;line-height:1.55;color:#3E5A73;margin:0;}
+
+  .empty{text-align:center;padding:50px 20px;color:#5C7A93;font-size:15px;}
+
+  /* ===== HOW WE REVIEW ===== */
+  .how{background:var(--blue-pale);margin-top:50px;padding:48px 20px;}
+  .how-inner{max-width:1100px;margin:0 auto;}
+  .how h2{font-size:24px;margin:0 0 30px;font-weight:600;}
+  .steps{display:grid;gap:20px;grid-template-columns:1fr;}
+  @media(min-width:760px){ .steps{grid-template-columns:1fr 1fr 1fr;} }
+  .step{background:var(--white);border-radius:14px;padding:22px 20px;box-shadow:var(--shadow);}
+  .step .num{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--white);
+    font-size:13px;font-weight:700;margin-bottom:14px;font-family:'Inter';
+  }
+  .step h3{font-size:16px;margin:0 0 8px;font-weight:600;font-family:'Inter';}
+  .step p{font-size:13.5px;line-height:1.55;color:#3E5A73;margin:0;}
+
+  /* ===== NEWSLETTER ===== */
+  .newsletter{
+    background:var(--ink);color:var(--white);text-align:center;
+    padding:50px 20px;
+  }
+  .newsletter h2{font-size:24px;margin:0 0 10px;font-weight:600;}
+  .newsletter p{font-size:14.5px;color:#BFDCEC;margin:0 0 22px;}
+  .news-form{display:flex;gap:10px;max-width:400px;margin:0 auto;flex-wrap:wrap;justify-content:center;}
+  .news-form input{
+    flex:1;min-width:200px;padding:12px 16px;border-radius:999px;border:none;
+    font-size:14px;outline:none;
+  }
+  .news-form button{
+    background:var(--blue-light);color:var(--ink);font-weight:700;
+    padding:12px 22px;border-radius:999px;font-size:14px;white-space:nowrap;
+  }
+  .news-form button:hover{background:var(--white);}
+
+  /* ===== FOOTER ===== */
+  footer{background:var(--ink-deep);color:#9FC6DE;padding:34px 20px;text-align:center;font-size:12.5px;}
+  footer .foot-logo{color:var(--white);font-family:'Fraunces';font-size:17px;margin-bottom:8px;font-weight:600;}
+  footer .admin-link{display:inline-block;margin-top:12px;color:#6FA9CE;text-decoration:underline;font-size:12px;}
+  footer .admin-link:hover{color:var(--white);}
+
+  /* ===== ADMIN: FAB + MODAL ===== */
+  .admin-fab{
+    position:fixed;bottom:18px;right:18px;z-index:80;
+    background:var(--ink);color:var(--white);
+    padding:12px 18px;border-radius:999px;font-size:13.5px;font-weight:700;
+    box-shadow:0 8px 22px rgba(10,37,64,.35);display:flex;align-items:center;gap:8px;
+  }
+  .admin-fab:hover{background:var(--blue);}
+  .admin-fab svg{width:16px;height:16px;stroke:var(--white);}
+
+  .admin-overlay{
+    position:fixed;inset:0;background:rgba(7,26,48,.55);
+    display:none;align-items:flex-end;justify-content:center;z-index:90;
+  }
+  .admin-overlay.open{display:flex;}
+  .admin-panel{
+    background:#FFFFFF;width:100%;max-width:560px;max-height:88vh;overflow-y:auto;
+    border-radius:20px 20px 0 0;padding:22px 20px 30px;
+  }
+  @media(min-width:640px){
+    .admin-overlay{align-items:center;}
+    .admin-panel{border-radius:20px;max-height:82vh;}
+  }
+  .admin-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;}
+  .admin-head h2{font-size:20px;margin:0;font-weight:600;}
+  .admin-close{width:34px;height:34px;border-radius:50%;background:var(--blue-pale);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .admin-close svg{width:16px;height:16px;stroke:var(--ink);}
+
+  .login-box{padding:10px 2px 4px;}
+  .login-box p{font-size:14px;color:#3E5A73;line-height:1.6;margin:0 0 18px;}
+  .field{margin-bottom:16px;}
+  .field label{display:block;font-size:12.5px;font-weight:700;color:var(--ink);margin-bottom:6px;}
+  .field input, .field select, .field textarea{
+    width:100%;padding:11px 13px;border-radius:10px;border:1.5px solid #D9E9F2;
+    font-size:14.5px;font-family:'Inter';color:var(--ink);outline:none;background:#FCFEFF;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus{border-color:var(--blue);}
+  .field textarea{resize:vertical;min-height:70px;}
+  .field input[type="file"]{padding:8px 10px;font-size:13px;background:#FCFEFF;}
+  .img-preview{margin-top:10px;display:flex;align-items:center;gap:10px;}
+  .img-preview img{width:96px;height:66px;object-fit:cover;border-radius:8px;border:1px solid #D9E9F2;}
+  .field-row{display:flex;gap:12px;}
+  .field-row .field{flex:1;}
+  .form-error{color:#B4392B;font-size:13px;margin:-6px 0 14px;}
+
+  .btn{padding:12px 18px;border-radius:999px;font-size:14px;font-weight:700;}
+  .btn-primary{background:var(--ink);color:var(--white);width:100%;}
+  .btn-primary:hover{background:var(--blue);}
+  .btn-ghost{background:var(--blue-pale);color:var(--ink);}
+  .btn-ghost:hover{background:var(--blue-light);}
+
+  .admin-list{margin-top:26px;border-top:1px solid #E4EFF6;padding-top:18px;}
+  .admin-list h3{font-size:14.5px;margin:0 0 12px;font-weight:700;color:var(--ink);}
+  .admin-item{
+    display:flex;align-items:flex-start;justify-content:space-between;gap:10px;
+    padding:12px 0;border-bottom:1px solid #EEF5FA;
+  }
+  .admin-item .info p.i-title{font-size:14px;font-weight:700;margin:0 0 3px;}
+  .admin-item .info p.i-meta{font-size:12px;color:#5C7A93;margin:0;}
+  .admin-item .actions{display:flex;gap:6px;flex-shrink:0;}
+  .icon-btn-sm{width:30px;height:30px;border-radius:8px;background:var(--blue-pale);display:flex;align-items:center;justify-content:center;}
+  .icon-btn-sm.danger{background:#FBE7E4;}
+  .icon-btn-sm svg{width:14px;height:14px;stroke:var(--ink);}
+  .icon-btn-sm.danger svg{stroke:#B4392B;}
+  .storage-note{font-size:12px;color:#8A6D00;background:#FFF6DE;border-radius:10px;padding:10px 12px;margin-bottom:16px;line-height:1.5;}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <button class="icon-btn" id="menuBtn" aria-label="Abrir menu">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <a href="#inicio" class="logo">
+      <svg class="mark" viewBox="0 0 40 40" fill="none">
+        <circle cx="20" cy="20" r="18" fill="#0A2540"/>
+        <circle cx="20" cy="20" r="13" fill="none" stroke="#BEE3F4" stroke-width="1" stroke-dasharray="1.5 2.6"/>
+        <path d="M13 20.5l4.5 4.5L27 15" stroke="#EAF6FB" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      </svg>
+      Selo<span class="accent">Certo</span>
+    </a>
+    <button class="icon-btn" id="searchBtn" aria-label="Buscar">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="var(--ink)" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    </button>
+  </div>
+  <div class="search-bar" id="searchBar">
+    <input type="text" id="searchInput" placeholder="Buscar avaliações — ex: fone bluetooth, air fryer...">
+  </div>
+</header>
+
+<div class="nav-overlay" id="navOverlay"></div>
+<nav class="mobile-nav" id="mobileNav">
+  <button class="close-btn icon-btn" id="closeBtn" aria-label="Fechar menu">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><line x1="6" y1="6" x2="18" y2="18"/><line x1="6" y1="18" x2="18" y2="6"/></svg>
+  </button>
+  <a href="#inicio">Início</a>
+  <a href="#avaliacoes">Avaliações</a>
+  <a href="#como-avaliamos">Como avaliamos</a>
+  <a href="#newsletter">Newsletter</a>
+  <a href="#" id="drawerAdminLink">Área do cliente</a>
+  <p class="drawer-note">Todo produto exibido aqui foi comprado e testado pela nossa equipe. Nunca aceitamos amostras grátis em troca de nota alta.</p>
+</nav>
+
+<section class="hero" id="inicio">
+  <div class="hero-inner">
+    <p class="eyebrow">Compre com confiança</p>
+    <h1>Testamos antes de você comprar.</h1>
+    <p class="hero-sub">Cada selo neste site representa dias de uso real, comparação de preço e um veredito honesto — sem letra miúda e sem patrocínio disfarçado de opinião.</p>
+  </div>
+</section>
+
+<section class="categories" id="catRow">
+  <button class="cat-pill active" data-cat="todos">
+    <span class="circle"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v9a1 1 0 001 1h4v-6h4v6h4a1 1 0 001-1v-9"/></svg></span>
+    <span>Início</span>
+  </button>
+  <button class="cat-pill" data-cat="tecnologia">
+    <span class="circle"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="10" rx="1"/><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/></svg></span>
+    <span>Tecnologia</span>
+  </button>
+  <button class="cat-pill" data-cat="cozinha">
+    <span class="circle"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v6a3 3 0 003 3v9"/><path d="M6 3v6"/><path d="M9 3v6"/><path d="M18 3c-2 0-3 2-3 5s1 3 3 3v10"/></svg></span>
+    <span>Cozinha</span>
+  </button>
+  <button class="cat-pill" data-cat="casa">
+    <span class="circle"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v9a1 1 0 001 1h4v-6h4v6h4a1 1 0 001-1v-9"/></svg></span>
+    <span>Casa</span>
+  </button>
+  <button class="cat-pill" data-cat="beleza">
+    <span class="circle"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M8 12l-2 9h12l-2-9"/></svg></span>
+    <span>Beleza</span>
+  </button>
+  <button class="cat-pill" data-cat="esporte">
+    <span class="circle"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 3 2.5 15 0 18M12 3c-2.5 3-2.5 15 0 18"/></svg></span>
+    <span>Esporte</span>
+  </button>
+</section>
+
+<section class="listing" id="avaliacoes">
+  <p class="crumb">Início <span>›</span> Avaliações em destaque</p>
+  <h2>Avaliações em destaque</h2>
+  <p class="lede">Selecionamos os produtos mais buscados da semana e mostramos, sem enrolação, o que vale o seu dinheiro.</p>
+  <p class="count" id="resultCount">6 avaliações publicadas nesta seção</p>
+
+  <div class="grid" id="cardGrid">
+  </div>
+
+  <p class="empty" id="emptyState" hidden>Nenhuma avaliação encontrada. Tente outro termo ou categoria.</p>
+</section>
+
+<section class="how" id="como-avaliamos">
+  <div class="how-inner">
+    <h2>Como avaliamos cada produto</h2>
+    <div class="steps">
+      <div class="step">
+        <span class="num">1</span>
+        <h3>Compramos com nosso próprio dinheiro</h3>
+        <p>Nunca recebemos unidade de cortesia para os produtos avaliados. Se compramos, é porque vamos testar de verdade.</p>
+      </div>
+      <div class="step">
+        <span class="num">2</span>
+        <h3>Uso real, não só ficha técnica</h3>
+        <p>Cada item passa de 7 a 30 dias em uso cotidiano antes de qualquer nota ser definida pela equipe.</p>
+      </div>
+      <div class="step">
+        <span class="num">3</span>
+        <h3>Nota final e preço-alvo</h3>
+        <p>O selo só é concedido a produtos que entregam o que prometem pelo preço que cobram — nem sempre o mais caro vence.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="newsletter" id="newsletter">
+  <h2>Receba as próximas avaliações</h2>
+  <p>Um e-mail por semana, sem spam, com os selos mais recentes.</p>
+  <form class="news-form" onsubmit="event.preventDefault(); this.querySelector('button').textContent='Inscrito!';">
+    <input type="email" placeholder="seu@email.com" required>
+    <button type="submit">Quero receber</button>
+  </form>
+</section>
+
+<footer>
+  <p class="foot-logo">SeloCerto</p>
+  <p>© 2026 SeloCerto. Avaliações independentes de produtos.</p>
+  <a href="#" class="admin-link" id="footerAdminLink">Área do cliente (gerenciar avaliações)</a>
+</footer>
+
+<button class="admin-fab" id="adminFab" aria-label="Gerenciar avaliações">
+  <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg>
+  Área do cliente
+</button>
+
+<div class="admin-overlay" id="adminOverlay">
+  <div class="admin-panel" id="adminPanel">
+    <!-- content injected by JS -->
+  </div>
+</div>
+
+<script>
+  const menuBtn = document.getElementById('menuBtn');
+  const closeBtn = document.getElementById('closeBtn');
+  const mobileNav = document.getElementById('mobileNav');
+  const navOverlay = document.getElementById('navOverlay');
+  function openNav(){ mobileNav.classList.add('open'); navOverlay.classList.add('open'); }
+  function closeNav(){ mobileNav.classList.remove('open'); navOverlay.classList.remove('open'); }
+  menuBtn.addEventListener('click', openNav);
+  closeBtn.addEventListener('click', closeNav);
+  navOverlay.addEventListener('click', closeNav);
+  mobileNav.querySelectorAll('a').forEach(a => a.addEventListener('click', closeNav));
+
+  const searchBtn = document.getElementById('searchBtn');
+  const searchBar = document.getElementById('searchBar');
+  const searchInput = document.getElementById('searchInput');
+  searchBtn.addEventListener('click', () => {
+    searchBar.classList.toggle('open');
+    if(searchBar.classList.contains('open')) searchInput.focus();
+  });
+
+  /* ============================================================
+     DADOS: avaliações + área do cliente para gerenciar sozinho
+     ============================================================ */
+  const STORAGE_KEY = 'selocerto_reviews';
+  const ADMIN_PASSWORD = 'selocerto2026'; // o cliente pode pedir pra você trocar essa senha
+
+  const ICONS = {
+    tecnologia: '<rect x="5" y="4" width="14" height="10" rx="1"/><path d="M2 19h20l-2-3H4z"/>',
+    cozinha: '<rect x="4" y="7" width="16" height="14" rx="3"/><rect x="8" y="3" width="8" height="4" rx="1"/><circle cx="16.5" cy="14" r="1.6"/>',
+    casa: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.4"/><line x1="12" y1="4" x2="12" y2="6.5"/>',
+    beleza: '<rect x="9" y="2" width="6" height="9" rx="2"/><path d="M12 11v11"/><path d="M9 22h6"/>',
+    esporte: '<path d="M3 17c0-2 2-3 4-3 1.5 0 2-1 3.5-1s2 1 3.5 1c2 0 4.5-2 6-1 1 .6 1 2 1 3.5 0 1-1 1.5-2 1.5H4c-.6 0-1-.5-1-1z"/><path d="M6 14V9c0-1 .5-2 1.5-2l4 1 5 3"/>'
+  };
+  const CAT_LABEL = { tecnologia:'Tecnologia', cozinha:'Cozinha', casa:'Casa', beleza:'Beleza', esporte:'Esporte' };
+
+  const SEED_REVIEWS = [
+    {id:1, cat:'tecnologia', title:'Top 5: melhor fone bluetooth custo-benefício', author:'Marina Souza', when:'Há 4 dias', rating:'9.2', excerpt:'Comparamos autonomia, cancelamento de ruído e conforto em 5 modelos de até R$300 — só um realmente vale a compra.'},
+    {id:2, cat:'cozinha', title:'Air fryer que realmente aguenta uso diário', author:'Diego Alencar', when:'Há 6 dias', rating:'8.7', excerpt:'Testamos por 30 dias seguidos: consumo de energia, ruído e se a cesta antiaderente segura mesmo depois de meses.'},
+    {id:3, cat:'tecnologia', title:'Notebook até R$4 mil que aguenta trabalho e estudo', author:'Marina Souza', when:'Há 1 semana', rating:'8.9', excerpt:'Rodamos planilhas pesadas, videochamadas e edição leve por 2 semanas para ver se a bateria e o processador entregam o prometido.'},
+    {id:4, cat:'beleza', title:'Aparador de barba que não puxa nem enferruja', author:'Rafael Nunes', when:'Há 2 semanas', rating:'8.4', excerpt:'Usamos 3 vezes por semana durante um mês para avaliar durabilidade da lâmina, autonomia e resistência à água.'},
+    {id:5, cat:'esporte', title:'Tênis de corrida para quem está começando', author:'Camila Rocha', when:'Há 3 semanas', rating:'9.0', excerpt:'Corremos 40km com cada par para comparar amortecimento, respirabilidade e se o solado segura em asfalto molhado.'},
+    {id:6, cat:'casa', title:'Aspirador-robô vale a pena em apê pequeno?', author:'Diego Alencar', when:'Há 3 semanas', rating:'7.8', excerpt:'Testamos mapeamento, sucção em tapete e pelos de animal em um apartamento de 45m² por 3 semanas seguidas.'}
+  ];
+
+  let reviews = [];
+  let storageAvailable = typeof window.storage !== 'undefined';
+  let isUnlocked = false;
+  let editingId = null;
+  let pendingImage = null;
+  const MAX_IMAGE_DIM = 640;
+
+  function resizeImage(file, maxDim = MAX_IMAGE_DIM, quality = 0.75){
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = e => {
+        const img = new Image();
+        img.onload = () => {
+          let w = img.width, h = img.height;
+          if(w > h){ if(w > maxDim){ h = Math.round(h * maxDim / w); w = maxDim; } }
+          else { if(h > maxDim){ w = Math.round(w * maxDim / h); h = maxDim; } }
+          const canvas = document.createElement('canvas');
+          canvas.width = w; canvas.height = h;
+          canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+          resolve(canvas.toDataURL('image/jpeg', quality));
+        };
+        img.onerror = () => reject(new Error('Não foi possível ler a imagem.'));
+        img.src = e.target.result;
+      };
+      reader.onerror = () => reject(new Error('Não foi possível ler o arquivo.'));
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function escapeHtml(str){
+    return String(str).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  }
+
+  async function loadReviews(){
+    if(storageAvailable){
+      try{
+        const res = await window.storage.get(STORAGE_KEY, true);
+        reviews = res && res.value ? JSON.parse(res.value) : SEED_REVIEWS;
+        if(!res || !res.value) await saveReviews();
+      }catch(e){
+        reviews = SEED_REVIEWS;
+        try{ await saveReviews(); }catch(e2){ /* key may already not exist, ignore */ }
+      }
+    } else {
+      reviews = SEED_REVIEWS.slice();
+    }
+    renderCards();
+  }
+
+  async function saveReviews(){
+    if(!storageAvailable) return;
+    try{
+      await window.storage.set(STORAGE_KEY, JSON.stringify(reviews), true);
+    }catch(e){
+      alert('Não foi possível salvar agora. Verifique a conexão e tente de novo.');
+    }
+  }
+
+  function cardHTML(r){
+    const pid = 'seal-' + r.id;
+    return `
+    <article class="card" data-cat="${r.cat}" data-title="${escapeHtml(r.title.toLowerCase())}">
+      <div class="thumb">
+        ${r.image ? `<img class="product-photo" src="${r.image}" alt="${escapeHtml(r.title)}">` : `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#0A2540" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${ICONS[r.cat] || ICONS.casa}</svg>`}
+        <svg class="seal" viewBox="0 0 100 100">
+          <defs><path id="${pid}" d="M 50,50 m -38,0 a 38,38 0 1,1 76,0 a 38,38 0 1,1 -76,0"/></defs>
+          <circle cx="50" cy="50" r="48" fill="#0A2540"/>
+          <circle cx="50" cy="50" r="40" fill="none" stroke="#BEE3F4" stroke-width="1" stroke-dasharray="2 3"/>
+          <text font-size="7" fill="#EAF6FB" letter-spacing="2"><textPath href="#${pid}" startOffset="2%">SELO CERTO • APROVADO •</textPath></text>
+          <text x="50" y="48" text-anchor="middle" font-size="21" fill="white" font-weight="700" font-family="Inter">${escapeHtml(r.rating)}</text>
+          <text x="50" y="61" text-anchor="middle" font-size="6" fill="#BEE3F4" letter-spacing="2" font-family="Inter">NOTA</text>
+        </svg>
+      </div>
+      <div class="card-body">
+        <p class="meta"><span class="tag">${CAT_LABEL[r.cat] || r.cat}</span><span class="dot">•</span>${escapeHtml(r.author)} · ${escapeHtml(r.when)}</p>
+        <h3>${escapeHtml(r.title)}</h3>
+        <p class="excerpt">${escapeHtml(r.excerpt)}</p>
+      </div>
+    </article>`;
+  }
+
+  function renderCards(){
+    cardGrid.innerHTML = reviews.map(cardHTML).join('');
+    applyFilters();
+    if(document.getElementById('adminPanel').dataset.view === 'panel') renderAdminList();
+  }
+
+  /* ============================================================
+     BUSCA + FILTRO POR CATEGORIA
+     ============================================================ */
+  const pills = Array.from(document.querySelectorAll('.cat-pill'));
+  const resultCount = document.getElementById('resultCount');
+  const emptyState = document.getElementById('emptyState');
+  const cardGrid = document.getElementById('cardGrid');
+  let activeCat = 'todos';
+
+  function applyFilters(){
+    const term = searchInput.value.trim().toLowerCase();
+    const cards = Array.from(cardGrid.querySelectorAll('.card'));
+    let visible = 0;
+    cards.forEach(card => {
+      const matchesCat = activeCat === 'todos' || card.dataset.cat === activeCat;
+      const matchesTerm = !term || card.dataset.title.includes(term);
+      const show = matchesCat && matchesTerm;
+      card.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    resultCount.textContent = visible + (visible === 1 ? ' avaliação encontrada' : ' avaliações encontradas');
+    emptyState.hidden = visible !== 0;
+    cardGrid.style.display = visible === 0 ? 'none' : 'grid';
+  }
+
+  pills.forEach(pill => {
+    pill.addEventListener('click', () => {
+      pills.forEach(p => p.classList.remove('active'));
+      pill.classList.add('active');
+      activeCat = pill.dataset.cat;
+      document.getElementById('avaliacoes').scrollIntoView({behavior:'smooth', block:'start'});
+      applyFilters();
+    });
+  });
+
+  searchInput.addEventListener('input', applyFilters);
+
+  /* ============================================================
+     ÁREA DO CLIENTE (admin): login + adicionar/editar/excluir
+     ============================================================ */
+  const adminOverlay = document.getElementById('adminOverlay');
+  const adminPanel = document.getElementById('adminPanel');
+
+  function openAdmin(){
+    adminOverlay.classList.add('open');
+    renderAdmin();
+  }
+  function closeAdmin(){ adminOverlay.classList.remove('open'); }
+
+  document.getElementById('adminFab').addEventListener('click', openAdmin);
+  document.getElementById('footerAdminLink').addEventListener('click', (e) => { e.preventDefault(); openAdmin(); });
+  document.getElementById('drawerAdminLink').addEventListener('click', (e) => { e.preventDefault(); openAdmin(); });
+  adminOverlay.addEventListener('click', (e) => { if(e.target === adminOverlay) closeAdmin(); });
+
+  function renderAdmin(){
+    if(!isUnlocked){
+      adminPanel.dataset.view = 'login';
+      adminPanel.innerHTML = `
+        <div class="admin-head">
+          <h2>Área do cliente</h2>
+          <button class="admin-close" id="adminCloseBtn"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><line x1="6" y1="6" x2="18" y2="18"/><line x1="6" y1="18" x2="18" y2="6"/></svg></button>
+        </div>
+        <div class="login-box">
+          <p>Digite a senha de acesso para adicionar, editar ou remover avaliações do site.</p>
+          <div class="field"><label>Senha</label><input type="password" id="adminPass" placeholder="••••••••"></div>
+          <p class="form-error" id="loginError" hidden>Senha incorreta. Tente novamente.</p>
+          <button class="btn btn-primary" id="loginBtn">Entrar</button>
+        </div>`;
+      document.getElementById('adminCloseBtn').addEventListener('click', closeAdmin);
+      const passInput = document.getElementById('adminPass');
+      const doLogin = () => {
+        if(passInput.value === ADMIN_PASSWORD){
+          isUnlocked = true;
+          renderAdmin();
+        } else {
+          document.getElementById('loginError').hidden = false;
+        }
+      };
+      document.getElementById('loginBtn').addEventListener('click', doLogin);
+      passInput.addEventListener('keydown', e => { if(e.key === 'Enter') doLogin(); });
+    } else {
+      renderAdminPanel();
+    }
+  }
+
+  function renderAdminPanel(){
+    adminPanel.dataset.view = 'panel';
+    const editing = editingId !== null;
+    const current = editing ? reviews.find(r => r.id === editingId) : null;
+    pendingImage = current && current.image ? current.image : null;
+    adminPanel.innerHTML = `
+      <div class="admin-head">
+        <h2>${editing ? 'Editar avaliação' : 'Nova avaliação'}</h2>
+        <button class="admin-close" id="adminCloseBtn"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><line x1="6" y1="6" x2="18" y2="18"/><line x1="6" y1="18" x2="18" y2="6"/></svg></button>
+      </div>
+      <div class="field"><label>Título da avaliação</label><input type="text" id="fTitle" placeholder="Ex: Top 5 melhor liquidificador" value="${current ? escapeHtml(current.title) : ''}"></div>
+      <div class="field">
+        <label>Foto do produto (opcional)</label>
+        <input type="file" accept="image/*" id="fImage">
+        <div class="img-preview" id="imgPreview">
+          ${pendingImage ? `<img src="${pendingImage}" alt=""><button type="button" class="btn btn-ghost" id="removeImgBtn">Remover foto</button>` : ''}
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label>Categoria</label>
+          <select id="fCat">
+            ${Object.keys(CAT_LABEL).map(c => `<option value="${c}" ${current && current.cat===c?'selected':''}>${CAT_LABEL[c]}</option>`).join('')}
+          </select>
+        </div>
+        <div class="field"><label>Nota (0 a 10)</label><input type="number" id="fRating" min="0" max="10" step="0.1" value="${current ? current.rating : '9.0'}"></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label>Autor</label><input type="text" id="fAuthor" placeholder="Seu nome" value="${current ? escapeHtml(current.author) : ''}"></div>
+        <div class="field"><label>Publicado</label><input type="text" id="fWhen" placeholder="Ex: Há 2 dias" value="${current ? escapeHtml(current.when) : 'Há 1 dia'}"></div>
+      </div>
+      <div class="field"><label>Texto da avaliação</label><textarea id="fExcerpt" placeholder="Conte o que foi testado e o veredito...">${current ? escapeHtml(current.excerpt) : ''}</textarea></div>
+      <p class="form-error" id="formError" hidden>Preencha ao menos o título e o texto da avaliação.</p>
+      <button class="btn btn-primary" id="saveBtn">${editing ? 'Salvar alterações' : 'Publicar avaliação'}</button>
+      ${editing ? '<button class="btn btn-ghost" id="cancelEditBtn" style="width:100%;margin-top:8px;">Cancelar edição</button>' : ''}
+
+      <div class="admin-list">
+        <h3>Avaliações publicadas (${reviews.length})</h3>
+        <div id="adminItems"></div>
+      </div>`;
+
+    document.getElementById('adminCloseBtn').addEventListener('click', closeAdmin);
+    document.getElementById('saveBtn').addEventListener('click', handleSave);
+    if(editing) document.getElementById('cancelEditBtn').addEventListener('click', () => { editingId = null; renderAdminPanel(); });
+
+    const imgPreview = document.getElementById('imgPreview');
+    function paintPreview(){
+      imgPreview.innerHTML = pendingImage
+        ? `<img src="${pendingImage}" alt=""><button type="button" class="btn btn-ghost" id="removeImgBtn">Remover foto</button>`
+        : '';
+      const removeBtn = document.getElementById('removeImgBtn');
+      if(removeBtn) removeBtn.addEventListener('click', () => { pendingImage = null; paintPreview(); });
+    }
+    document.getElementById('fImage').addEventListener('change', async (e) => {
+      const file = e.target.files[0];
+      if(!file) return;
+      try{
+        pendingImage = await resizeImage(file);
+        paintPreview();
+      }catch(err){
+        alert('Não foi possível carregar essa imagem. Tente outro arquivo.');
+      }
+    });
+    paintPreview();
+
+    renderAdminList();
+  }
+
+  function renderAdminList(){
+    const list = document.getElementById('adminItems');
+    if(!list) return;
+    list.innerHTML = reviews.map(r => `
+      <div class="admin-item">
+        <div class="info">
+          <p class="i-title">${escapeHtml(r.title)}</p>
+          <p class="i-meta">${CAT_LABEL[r.cat] || r.cat} · Nota ${escapeHtml(r.rating)} · ${escapeHtml(r.author)}</p>
+        </div>
+        <div class="actions">
+          <button class="icon-btn-sm" data-edit="${r.id}" aria-label="Editar"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg></button>
+          <button class="icon-btn-sm danger" data-delete="${r.id}" aria-label="Excluir"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4a2 2 0 012-2h4a2 2 0 012 2v2"/><path d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"/></svg></button>
+        </div>
+      </div>`).join('');
+    list.querySelectorAll('[data-edit]').forEach(btn => btn.addEventListener('click', () => {
+      editingId = Number(btn.dataset.edit);
+      renderAdminPanel();
+    }));
+    list.querySelectorAll('[data-delete]').forEach(btn => btn.addEventListener('click', async () => {
+      if(!confirm('Excluir esta avaliação? Essa ação não pode ser desfeita.')) return;
+      reviews = reviews.filter(r => r.id !== Number(btn.dataset.delete));
+      await saveReviews();
+      renderCards();
+      renderAdminList();
+      document.querySelector('.admin-list h3').textContent = `Avaliações publicadas (${reviews.length})`;
+    }));
+  }
+
+  async function handleSave(){
+    const title = document.getElementById('fTitle').value.trim();
+    const excerpt = document.getElementById('fExcerpt').value.trim();
+    const cat = document.getElementById('fCat').value;
+    const rating = document.getElementById('fRating').value.trim() || '9.0';
+    const author = document.getElementById('fAuthor').value.trim() || 'Equipe SeloCerto';
+    const when = document.getElementById('fWhen').value.trim() || 'Há 1 dia';
+
+    if(!title || !excerpt){
+      document.getElementById('formError').hidden = false;
+      return;
+    }
+
+    if(editingId !== null){
+      const idx = reviews.findIndex(r => r.id === editingId);
+      reviews[idx] = { ...reviews[idx], title, excerpt, cat, rating, author, when, image: pendingImage };
+      editingId = null;
+    } else {
+      const newId = reviews.length ? Math.max(...reviews.map(r => r.id)) + 1 : 1;
+      reviews.unshift({ id:newId, title, excerpt, cat, rating, author, when, image: pendingImage });
+    }
+    pendingImage = null;
+    await saveReviews();
+    renderCards();
+    renderAdminPanel();
+  }
+
+  loadReviews();
+</script>
+
+</body>
+</html>
